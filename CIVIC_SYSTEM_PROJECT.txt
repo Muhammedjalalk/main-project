@@ -1,0 +1,55 @@
+CIVIC_SYSTEM_PROJECT/
+│
+├── backend/                     # Django backend
+│   ├── admin_module/            # Admin-related APIs (High-level Authority)
+│   │   ├── models.py            # Admin database models
+│   │   ├── views.py             # Admin functionality APIs
+│   │   ├── serializers.py       # Convert models to JSON and back
+│   │   ├── urls.py              # Routing for admin functions
+│   │   └── apps.py              # Django app config
+│   │
+│   ├── citizen/                 # Citizen/User module
+│   │   ├── models.py            # Complaint, Suggestion, Feedback models
+│   │   ├── views.py             # Complaint create, history, feedback, status
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   └── apps.py
+│   │
+│   ├── officer/                 # Ward member / department officer module
+│   │   ├── models.py            # Officer profiles, assignment data
+│   │   ├── views.py             # Assign complaints, update status, escalate
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   └── apps.py
+│   │
+│   ├── notification/            # Notification app
+│   │   ├── models.py            # Store notification messages for users
+│   │   ├── views.py             # Send/receive notifications
+│   │   ├── serializers.py
+│   │   └── urls.py
+│   │
+│   ├── media/                   # Uploaded files (images, pdf, documents)
+│   │
+│   ├── civic_system/            # Main Django project configuration
+│   │   ├── settings.py          # Installed apps, DB settings, JWT config
+│   │   ├── urls.py              # Root routing file
+│   │   └── wsgi.py
+│   │
+│   ├── db.sqlite3               # Local development database
+│   └── manage.py                # Django start file
+│
+├── frontend/                    # Frontend UI folder
+│   └── my-react-app/            # Vite React project
+│       ├── node_modules/
+│       ├── public/              # Static public files
+│       ├── src/                 # All frontend code
+│       │   ├── pages/           # Screens (Login, Dashboard, Complaint form)
+│       │   ├── components/      # Reusable UI components
+│       │   ├── api/             # Axios or RTK Query API services
+│       │   ├── store/           # Redux store or context
+│       │   ├── assets/          # Images, icons
+│       │   └── App.jsx
+│       ├── package.json
+│       └── vite.config.js
+│
+└── myenv/                       # Virtual environment

@@ -1,0 +1,280 @@
+📅 12-Day Development Execution Plan
+(Backend Django + Frontend React + Integration)
+
+(Project folder reference ✔ based on CIVIC_SYSTEM_PROJECT structure)
+
+DAY 1 – Environment & Project Setup
+Backend
+
+Create virtual environment myenv
+
+Install Django, DRF, CORS headers, JWT auth
+
+Create Django project & apps (citizen, officer, admin_module, notification)
+
+Add apps to settings.py, configure DB & media folder
+
+Frontend
+
+Create Vite-React project inside /frontend/my-react-app
+
+Install dependencies: axios, react-router-dom, redux toolkit
+
+Output
+
+Backend & Frontend successful run
+
+Folder structure completed
+
+DAY 2 – User Authentication (Citizen & Officer & Admin)
+Backend
+
+Create User model & JWT authentication setup
+
+Create register/login APIs inside citizen & officer & admin_module
+
+Serializer + Views + URL routing
+
+Frontend
+
+Create Login / Register UI pages
+
+API integration with axios
+
+JWT localStorage + Protected routes
+
+Output
+
+Users can register + login + dashboard redirect
+
+DAY 3 – Citizen Complaint Handling
+Backend
+
+Inside /backend/citizen/:
+
+Create complaint model (category, priority, location, description, attachment, status)
+
+Add create complaint and list history API
+
+Add media upload support with DRF
+
+Frontend
+
+Complaints Form Page
+
+Upload attachment
+
+Complaints List history page
+
+Output
+
+Citizen can submit complaints & view their history
+
+DAY 4 – Suggestions, Feedback, Queries
+Backend
+
+Create Suggestion, Feedback, Query models
+
+APIs: create + history listing
+
+Frontend
+
+Pages to submit suggestion/feedback/query
+
+Listing UI
+
+Output
+
+Citizen can give suggestions & feedback, ask queries
+
+DAY 5 – Complaint Tracking & Escalation
+Backend
+
+Add fields: progress timeline, escalate flag
+
+Create API: escalate complaint
+
+Notification trigger on escalation
+
+Frontend
+
+View complaint status timeline
+
+Escalate button
+
+Output
+
+User can track complaint status & escalate unresolved complaints
+
+DAY 6 – Officer Dashboard
+Backend
+
+Inside /backend/officer/
+
+APIs to view complaints assigned to department
+
+API: update complaint status (Pending → In Progress → Resolved)
+
+API: Assign to field staff (optional)
+
+Frontend
+
+Officer Complaint Table
+
+Status update actions
+
+Output
+
+Officer login & manage complaints
+
+DAY 7 – Escalation Flow & High Priority Management
+Backend
+
+Admin receives only escalated complaints
+
+Admin reassign or approve resolution
+
+Add priority based sorting
+
+Frontend
+
+Admin dashboard for escalated complaints
+
+Reassignment button
+
+Output
+
+Multi-level governance flow completed
+
+DAY 8 – Notification System
+Backend
+
+Inside /backend/notification/
+
+Create Notification model
+
+API: send notification to citizen/officer/admin
+
+Integrate with complaint events
+
+Frontend
+
+Notification bell & list view
+
+DAY 9 – Geo Mapping + Upvote Suggestions
+Backend
+
+Add lat/long fields in complaint model
+
+Add upvote & ranking logic for suggestions
+
+Frontend
+
+Map display (Leaflet / Google Maps optional)
+
+Upvote button
+
+DAY 10 – Reports & Analytics
+Backend
+
+Create analytics endpoints (category wise, priority wise, timeline)
+
+Response time & department performance
+
+Frontend
+
+React chart graphs (Recharts)
+
+DAY 11 – Admin Communication Panel
+Backend
+
+API: Admin create public announcement
+
+Notification broadcast
+
+Frontend
+
+List announcements & display to users
+
+DAY 12 – Final Integration & Testing
+Checklist
+
+API security & JWT authorization testing
+
+UI polishing & responsiveness
+
+Postman testing of APIs
+
+Deployment planning structure
+
+Final Delivery Expectations
+After Day 12 you will have:
+
+✔ Complete backend APIs (citizen/officer/admin)
+✔ Fully functional React dashboards
+✔ Notification & escalation workflow
+✔ Analytics & performance insights
+✔ Geo map and upvote features integrated
+
+If you want, I can provide next
+📌 Next steps available:
+
+Postman collection
+
+API documentation Swagger / Redoc
+
+ER Diagram & UML flow diagrams
+
+Deployment guide (Render / AWS / Railway / Vercel)
+
+
+🚀 Postman API List – Full REST Endpoints
+🔐 Authentication & User Management
+Method	Endpoint	Description
+POST	/api/auth/register/	Citizen Registration
+POST	/api/auth/login/	Login – Generate JWT Tokens
+POST	/api/auth/token/refresh/	Refresh Access Token
+GET	/api/auth/profile/	Get logged-in user details
+PUT	/api/auth/profile/update/	Update user profile
+👤 Citizen Module
+Complaint APIs
+Method	Endpoint	Description
+POST	/api/citizen/complaints/create/	Create new complaint
+GET	/api/citizen/complaints/list/	Complaint history (user wise)
+GET	/api/citizen/complaints/detail/<id>/	Complaint detail view
+PUT	/api/citizen/complaints/escalate/<id>/	Escalate complaint
+GET	/api/citizen/complaints/status/<id>/	Track complaint status
+Suggestions / Feedback / Queries
+Method	Endpoint	Description
+POST	/api/citizen/suggestions/create/	Submit a suggestion
+GET	/api/citizen/suggestions/list/	View suggestions
+PUT	/api/citizen/suggestions/upvote/<id>/	Upvote suggestion
+POST	/api/citizen/feedback/create/	Submit feedback
+GET	/api/citizen/feedback/list/	Feedback history
+POST	/api/citizen/queries/create/	Create query
+GET	/api/citizen/queries/list/	Query list history
+🏢 Officer / Department Module
+Method	Endpoint	Description
+GET	/api/officer/complaints/	List of complaints assigned to officer
+PUT	/api/officer/complaints/update-status/<id>/	Update complaint status (Pending → In Progress → Resolved)
+PUT	/api/officer/complaints/assign/<id>/	Assign complaint to field worker
+PUT	/api/officer/complaints/escalate/<id>/	Escalate to higher officer
+🏛 Admin / High-Level Authority Module
+Method	Endpoint	Description
+GET	/api/admin/complaints/	View all complaints
+GET	/api/admin/high-priority/	View high priority complaints
+PUT	/api/admin/complaints/reassign/<id>/	Reassign complaint
+GET	/api/admin/reports/analytics/	Complaints analytics dashboard
+POST	/api/admin/announcements/create/	Publish public instructions
+🔔 Notification Module
+Method	Endpoint	Description
+GET	/api/notifications/	List notifications of logged user
+POST	/api/notifications/send/	Send notification
+📍 Map & Geo-Location
+Method	Endpoint	Description
+GET	/api/map/complaints/	Geo-tagged complaints for map view
+📂 Media
+Method	Endpoint	Description
+POST	/api/media/upload/	Upload attachment
+GET	/media/<file>	Access uploaded file
+Would you like these next?
